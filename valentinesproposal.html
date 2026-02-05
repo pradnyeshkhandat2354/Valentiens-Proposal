@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Cinzel:wght@400;700&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Dancing Script', cursive;
+            background: linear-gradient(-45deg, #ff6b6b, #feca57, #ff9ff3, #54a0ff);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .container {
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            max-width: 600px;
+            animation: fadeInUp 2s ease-out;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5em;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .hearts {
+            font-size: 4em;
+            color: #ff69b4;
+            animation: float 3s ease-in-out infinite;
+            margin-bottom: 30px;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        p {
+            font-size: 1.5em;
+            color: #fff;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        .countdown {
+            font-size: 2em;
+            color: #ffd700;
+            font-weight: bold;
+            margin: 20px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        .btn {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.8em;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Dancing Script', cursive;
+            box-shadow: 0 10px 20px rgba(255,107,107,0.4);
+            transition: all 0.3s ease;
+            margin: 0 10px;
+        }
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255,107,107,0.6);
+        }
+        .reveal {
+            display: none;
+            animation: explodeIn 1s ease-out;
+        }
+        @keyframes explodeIn {
+            from { opacity: 0; transform: scale(0.5) rotate(180deg); }
+            to { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+        canvas { position: fixed; top: 0; left: 0; pointer-events: none; z-index: -1; }
+    </style>
+</head>
+<body>
+    <canvas id="confetti"></canvas>
+    <div class="container" id="proposal">
+        <div class="hearts">💖 💘 💝</div>
+        <h1>My Dearest Love,</h1>
+        <p>From the moment our worlds collided, my heart has beaten only for you. In this grand theater of life, you are my leading lady, my eternal flame. On this Valentine's Day, I fall to my knees and beg—with all the passion of a thousand sonnets—</p>
+        <div class="countdown" id="countdown"></div>
+        <p>Will you be my Valentine? Forever and always?</p>
+        <button class="btn" onclick="accept()">Yes, a thousand times! 💕</button>
+        <button class="btn" onclick="decline()">Not yet... 😢</button>
+    </div>
+    <div class="container reveal" id="reveal">
+        <h1>YES! 🎉💖</h1>
+        <p>You've made me the happiest soul in the universe! I love you more than words can say. Let's make this Valentine's Day legendary! 🌹</p>
+        <div class="hearts" style="font-size: 5em;">💖💖💖</div>
+    </div>
+
+    <script>
+        // Countdown to Valentine's Day 2026
+        function updateCountdown() {
+            const now = new Date();
+            const valentine = new Date('2026-02-14T00:00:00');
+            const diff = valentine - now;
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById('countdown').textContent = `${days}d ${hours}h until forever begins!`;
+            } else {
+                document.getElementById('countdown').textContent = 'Today is the day! 💫';
+            }
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 3600000); // Update hourly
+
+        function accept() {
+            document.getElementById('proposal').style.display = 'none';
+            document.getElementById('reveal').style.display = 'block';
+            createConfetti();
+        }
+
+        function decline() {
+            alert('My heart breaks... but I shall wait eternally! 💔 Try again? 😉');
+        }
+
+        // Confetti explosion
+        function createConfetti() {
+            const canvas = document.getElementById('confetti');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const confetti = [];
+            for (let i = 0; i < 300; i++) {
+                confetti.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    r: Math.random() * 6 + 2,
+                    d: Math.random() * 300 + 100,
+                    color: `hsl(${Math.random() * 60 + 300}, 100%, 50%)`,
+                    tilt: Math.random() * 10 - 5
+                });
+            }
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                confetti.forEach((c, i) => {
+                    c.y += (Math.cos(c.d) + 3) * 0.5;
+                    c.tilt += 0.1;
+                    ctx.beginPath();
+                    ctx.lineWidth = c.r;
+                    ctx.strokeStyle = c.color;
+                    ctx.moveTo(c.x + c.tilt + c.r / 2, c.y);
+                    ctx.lineTo(c.x + c.tilt - c.r / 2, c.y + c.tilt + c.r / 2);
+                    ctx.stroke();
+                    if (c.y < canvas.height) confetti[i] = c;
+                });
+                if (confetti.length > 0) requestAnimationFrame(draw);
+            }
+            draw();
+        }
+
+        // Responsive hearts floating in background (bonus drama!)
+        function createFloatingHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.innerHTML = '💖';
+                heart.style.position = 'fixed';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animation = `float 6s linear infinite`;
+                heart.style.fontSize = '2em';
+                heart.style.pointerEvents = 'none';
+                heart.style.zIndex = '-1';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 6000);
+            }, 500);
+        }
+        createFloatingHearts();
+    </script>
+</body>
+</html>
